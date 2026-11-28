@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contraloría Municipal del Municipio Baralt | Estado Zulia</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons vía CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Configuración personalizada de colores institucionales en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                        },
+                    colors: {
+                        navy: {
+                            800: '#102A43',
+                            900: '#0A192F',
+                            950: '#061020',
+                        },
+                        gold: {
+                            400: '#FACC15',
+                            500: '#D4AF37',
+                            600: '#B59428',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- =====================================================================
+         1. BARRA DE NAVEGACIÓN SUPERIOR FIJA (NAVBAR)
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-navy-800 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Escudo / Logo Institucional SVG + Título -->
+                <a href="#inicio" class="flex items-center space-x-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500 to-gold-600 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                        <div class="w-full h-full bg-navy-950 rounded-[10px] flex items-center justify-center">
+                            <!-- Escudo Estilizado SVG -->
+                            <svg class="w-8 h-8 text-gold-500" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Contraloría Municipal de Baralt">
+                                <!-- Contorno de Escudo Heráldico -->
+                                <path d="M32 4L10 12V30C10 45.5 19.4 56.8 32 60C44.6 56.8 54 45.5 54 30V12L32 4Z" stroke="currentColor" stroke-width="3" fill="#102A43"/>
+                                <!-- Balanza de Justicia y Control Fiscal -->
+                                <path d="M32 16V46" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M20 24H44" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M20 24L15 35H25L20 24Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(250,204,21,0.2)"/>
+                                <path d="M44 24L39 35H49L44 24Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(250,204,21,0.2)"/>
+                                <!-- Olas del Lago de Maracaibo / Costa Oriental -->
+                                <path d="M21 48C24.5 46 28.5 50 32 48C35.5 46 39.5 50 43 48" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-sm sm:text-base lg:text-lg leading-tight tracking-tight">
+                            Contraloría Municipal
+                        </span>
+                        <span class="text-gold-400 font-semibold text-xs sm:text-sm tracking-wide">
+                            Municipio Baralt • Edo. Zulia
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-navy-800 transition-colors">Inicio</a>
+                    <a href="#nosotros" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-navy-800 transition-colors">Nosotros</a>
+                    <a href="#servicios" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-navy-800 transition-colors">Servicios y Trámites</a>
+                    <a href="#marco-legal" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-navy-800 transition-colors">Marco Legal</a>
+                    <a href="#contacto" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 text-navy-950 hover:bg-gold-400 shadow-sm transition-all">Contacto</a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-slate-200 hover:text-gold-400 hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-gold-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Abrir menú principal</span>
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-navy-800 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-800 hover:text-gold-400 transition">Inicio</a>
+            <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-800 hover:text-gold-400 transition">Nosotros</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-800 hover:text-gold-400 transition">Servicios y Trámites</a>
+            <a href="#marco-legal" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-800 hover:text-gold-400 transition">Marco Legal</a>
+            <a href="#atencion-ciudadana" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-800 hover:text-gold-400 transition">Atención Ciudadana (OAC)</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold bg-gold-500 text-navy-950 text-center mt-2">Contacto e Información</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. SECCIÓN HERO (PORTADA INSTITUCIONAL)
+         ===================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <!-- Patrón decorativo geométrico sutil -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+        <!-- Resplandor dorado ambiental -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Etiqueta Institucional -->
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>Órgano de Control Fiscal </span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                        Contraloría Municipal del <span class="text-gold-400">Municipio Baralt Estado Zulia</span>
+                    </h1>
+
+                    <!-- Lema Oficial -->
+                    <p class="text-lg sm:text-xl lg:text-2xl font-medium text-slate-200 border-l-4 border-gold-500 pl-4 py-1 leading-relaxed">
+                        "Transparencia, Control Fiscal y Participación Ciudadana al servicio del Municipio Baralt"
+                    </p>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Velamos por la correcta administración, vigilancia y fiscalización de los ingresos, gastos y bienes públicos municipales en las seis parroquias de nuestra entidad zuliana.
+                    </p>
+
+                    <!-- Botones de Acción Rápida -->
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                        <a href="#atencion-ciudadana" class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-base shadow-lg shadow-gold-500/20 hover:-translate-y-0.5 transition-all duration-200">
+                        </a>
+                        <a href="#servicios" class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/25 font-semibold text-base backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-200">
+                            <i class="fa-solid fa-layer-group mr-2.5 text-gold-400"></i>
+                            Conocer Servicios
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Resumen Lateral en Hero -->
+                <div class="lg:col-span-4">
+                    <div class="bg-navy-800/80 backdrop-blur-md border border-gold-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-gold-400 font-bold">Sistema Nacional</p>
+                                <h2 class="text-lg font-bold text-white">Control Fiscal Activo</h2>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-200">
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                                <span><strong>6 Parroquias Atendidas:</strong>Pueblo Nuevo, Libertador, Gral. Urdaneta, Marcelino Briceño y Manuel Guanipa Matos.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                                <span><strong>Atención Directa OAC:</strong> Recepción de PQRSD y asesoría a Consejos Comunales y Comunas.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                                <span><strong>Auditoría y Vigilancia:</strong> Fiscalización del patrimonio público municipal bajo estricto apego constitucional.</span>
+                            </li>
+                        </ul>
+
+                        <div class="pt-2">
+                            <a href="#marco-legal" class="text-xs font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center">
+                                Consultar Base Legal Constitucional <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECCIÓN "NOSOTROS" (IDENTIDAD INSTITUCIONAL Y AUTORIDAD)
+         ===================================================================== -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Identidad Institucional</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy-900">¿Quiénes Somos?</h2>
+                <div class="w-20 h-1.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Somos el órgano técnico con autonomía orgánica, funcional y administrativa encargado de ejercer el control, vigilancia y fiscalización de la Hacienda Pública del Municipio Baralt.
+                </p>
+            </div>
+
+            <!-- Tarjetas de Misión, Visión y Valores -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+                <!-- Misión -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition-all">
+                    <div class="w-14 h-14 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Misión</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        
+                        Ejercer con excelencia, objetividad e imparcialidad el control, vigilancia y fiscalización de los ingresos, gastos y bienes públicos del Municipio Baralt, promoviendo la transparencia administrativa, la lucha contra la corrupción y la participación activa del Poder Popular.
+                    </p>
+                </div>
+
+                <!-- Visión -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition-all">
+                    <div class="w-14 h-14 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Visión</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        Consolidarnos como una institución modelo en la Costa Oriental del Lago y el Estado Zulia dentro del Sistema Nacional de Control Fiscal, reconocida por su solidez técnica, integridad ética y cercanía efectiva con las comunidades baraltenses.
+                    </p>
+                </div>
+
+                <!-- Valores -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition-all">
+                    <div class="w-14 h-14 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Valores Institucionales</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm sm:text-base">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-600 mr-2.5 text-xs"></i> <strong>Ética y Probidad:</strong> Rectitud en cada actuación .</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-600 mr-2.5 text-xs"></i> <strong>Transparencia:</strong>Rendición de cuentas clara. </li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-600 mr-2.5 text-xs"></i> <strong>Objetividad:</strong>Decisiones basadas en evidencias .</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-600 mr-2.5 text-xs"></i> <strong>Corresponsabilidad:</strong>Alianza con el ciudadano. </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bloque de Autoridad Institucional y Sistema Nacional de Control Fiscal -->
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-navy-700">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-3 flex justify-center">
+                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-navy-950 border-2 border-gold-500 flex flex-col items-center justify-center p-4 text-center shadow-lg">
+                            <i class="fa-solid fa-user-tie text-4xl sm:text-5xl text-gold-400 mb-2"></i>
+                            <span class="text-[11px] uppercase tracking-widest text-slate-300 font-semibold">Despacho del Contralor</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-9 space-y-3 text-center lg:text-left">
+                        <div class="inline-block px-3 py-1 rounded-lg bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                            Autoridad Institucional
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">
+                            Lcdo. Juan Segundo Delgado
+                        </h3>
+                        <p class="text-gold-400 font-semibold text-base sm:text-lg">
+                            Contralor Municipal del Municipio Baralt, Estado Zulia
+                        </p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Bajo los lineamientos rectores de la <strong>Contraloría General de la República (CGR)</strong> y en articulación permanente con el <strong>Sistema Nacional de Control Fiscal (SNCF)</strong>, la gestión institucional garantiza el fortalecimiento del control interno en los entes descentralizados y dependencias de la administración pública municipal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECCIÓN "DIRECCIÓN Y GESTIÓN / SERVICIOS Y TRÁMITES" (PESTAÑAS INTERACTIVAS)
+         ===================================================================== -->
+    <section id="servicios" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Dirección y Gestión</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy-900">Servicios y Trámites Institucionales</h2>
+                <div class="w-20 h-1.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Seleccione un área operativa para conocer los procedimientos, requisitos y canales de atención disponibles para funcionarios y ciudadanos.
+                </p>
+            </div>
+
+            <!-- Botones de Pestañas (Tabs) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Servicios de la Contraloría Municipal">
+                <button type="button" onclick="switchServiceTab('auditoria')" id="tab-btn-auditoria" class="service-tab-btn active-tab flex items-center p-4 rounded-xl font-semibold text-left transition-all border-2 bg-navy-900 text-white border-gold-500 shadow-md">
+                    <i class="fa-solid fa-magnifying-glass-chart text-xl text-gold-400 mr-3"></i>
+                    <span class="text-sm sm:text-base leading-tight">Control Posterior y Auditoría</span>
+                </button>
+
+                <button type="button" onclick="switchServiceTab('djp')" id="tab-btn-djp" class="service-tab-btn flex items-center p-4 rounded-xl font-semibold text-left transition-all border-2 bg-white text-navy-900 border-slate-200 hover:border-navy-800">
+                    <i class="fa-solid fa-file-invoice-dollar text-xl text-gold-600 mr-3"></i>
+                    <span class="text-sm sm:text-base leading-tight">Declaración Jurada de Patrimonio</span>
+                </button>
+
+                <button type="button" onclick="switchServiceTab('formacion')" id="tab-btn-formacion" class="service-tab-btn flex items-center p-4 rounded-xl font-semibold text-left transition-all border-2 bg-white text-navy-900 border-slate-200 hover:border-navy-800">
+                    <i class="fa-solid fa-chalkboard-user text-xl text-gold-600 mr-3"></i>
+                    <span class="text-sm sm:text-base leading-tight">Formación y Contraloría Social</span>
+                </button>
+            </div>
+
+            <!-- Paneles de Contenido de Pestañas -->
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-lg border border-slate-200">
+                <!-- Panel 1: Control Posterior y Auditoría -->
+                <div id="tab-panel-auditoria" class="service-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold uppercase">Dirección Técnica</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Control Posterior, Auditoría de Estado y Determinación de Responsabilidades</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Ejecutamos auditorías financieras, de cumplimiento, operativas y de gestión sobre los órganos y entes sujetos a control en el Municipio Baralt, evaluando la legalidad, exactitud y sinceridad de las operaciones presupuestarias.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1"><i class="fa-solid fa-clipboard-check text-gold-600 mr-1.5"></i> Examen de la Cuenta</h4>
+                                <p class="text-xs text-slate-600">Verificación de la formación, participación y rendición de cuentas de los cuentadantes municipales.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1"><i class="fa-solid fa-gavel text-gold-600 mr-1.5"></i> Potestad Investigativa</h4>
+                                <p class="text-xs text-slate-600">Sustanciación de expedientes administrativos para determinar responsabilidades resarcitorias o administrativas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-navy-900 rounded-2xl p-6 text-white space-y-4">
+                        <h4 class="font-bold text-gold-400 flex items-center text-lg">
+                            <i class="fa-solid fa-list-check mr-2"></i> Alcance de Fiscalización
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-200">
+                            <li>• Despacho del Alcalde y Direcciones Ejecutivas.</li>
+                            <li>• Concejo Municipal del Municipio Baralt.</li>
+                            <li>• Institutos Autónomos y Fundaciones Municipales.</li>
+                            <li>• Obras públicas ejecutadas con fondos municipales.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Declaración Jurada de Patrimonio (DJP) -->
+                <div id="tab-panel-djp" class="service-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold uppercase">Obligación Legal</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Asesoría y Control de Declaración Jurada de Patrimonio (DJP)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Brindamos acompañamiento técnico a los altos funcionarios, empleados y obreros al servicio de la administración pública municipal para el cumplimiento oportuno de su DJP ante el sistema automatizado de la Contraloría General de la República.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-xs font-bold text-gold-600 uppercase">Por Ingreso</span>
+                                <p class="text-xs text-slate-600 mt-1">Dentro de los 30 días siguientes a la toma de posesión del cargo.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-xs font-bold text-gold-600 uppercase">Actualización</span>
+                                <p class="text-xs text-slate-600 mt-1">Anualmente durante el mes de julio para funcionarios obligados.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-xs font-bold text-gold-600 uppercase">Por Cese</span>
+                                <p class="text-xs text-slate-600 mt-1">Dentro de los 30 días posteriores a la separación del cargo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-navy-900 rounded-2xl p-6 text-white space-y-4">
+                        <h4 class="font-bold text-gold-400 flex items-center text-lg">
+                            <i class="fa-solid fa-circle-info mr-2"></i> Requisitos para Asesoría
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-200">
+                            <li>• Cédula de identidad laminada vigente.</li>
+                            <li>• Correo electrónico personal activo y accesible.</li>
+                            <li>• Copia de resolución de nombramiento o cese.</li>
+                            <li>• Relación detallada de activos, cuentas y pasivos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Atención al Ciudadano (OAC) -->
+                <div id="tab-panel-oac" class="service-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold uppercase">Participación Directa</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Oficina de Atención al Ciudadano (OAC)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Constituimos el enlace directo entre la Contraloría Municipal y los habitantes de Baralt. Recibimos, orientamos, tramitamos y damos respuesta oportuna a peticiones, quejas, reclamos, sugerencias y denuncias sobre el manejo de recursos públicos.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#atencion-ciudadana" class="inline-flex items-center px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+                                <i class="fa-solid fa-pen-to-square mr-2"></i> Ir al Formulario de Atención en Línea
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-navy-900 rounded-2xl p-6 text-white space-y-4">
+                        <h4 class="font-bold text-gold-400 flex items-center text-lg">
+                            <i class="fa-solid fa-headset mr-2"></i> Garantías al Ciudadano
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-200">
+                            <li>• Confidencialidad de la identidad del denunciante.</li>
+                            <li>• Número de radicado para seguimiento del caso.</li>
+                            <li>• Orientación jurídica gratuita en materia fiscal.</li>
+                            <li>• Atención presencial en San Timoteo y jornadas móviles.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Formación y Contraloría Social -->
+                <div id="tab-panel-formacion" class="service-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold uppercase">Poder Popular</span>
+                        <h3 class="text-2xl font-bold text-navy-900">Formación, Capacitación y Contraloría Social</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Empoderamos a las Unidades de Contraloría Social de los Consejos Comunales, Comunas y movimientos sociales de las seis parroquias de Baralt mediante talleres de rendición de cuentas, libros contables y vigilancia de proyectos comunitarios.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1"><i class="fa-solid fa-people-roof text-gold-600 mr-1.5"></i> Consejos Comunales</h4>
+                                <p class="text-xs text-slate-600">Talleres prácticos sobre administración de recursos financieros y no financieros.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1"><i class="fa-solid fa-school text-gold-600 mr-1.5"></i> Contraloría Escolar</h4>
+                                <p class="text-xs text-slate-600">Programas educativos de valores éticos y cuidado de bienes públicos en planteles.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-navy-900 rounded-2xl p-6 text-white space-y-4">
+                        <h4 class="font-bold text-gold-400 flex items-center text-lg">
+                            <i class="fa-solid fa-calendar-check mr-2"></i> Solicitud de Talleres
+                        </h4>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            Los voceros de Consejos Comunales y Comunas pueden solicitar jornadas de capacitación directamente a través de nuestra Oficina de Atención al Ciudadano indicando su parroquia y sector.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECCIÓN "MARCO LEGAL Y NORMATIVO"
+         ===================================================================== -->
+    <section id="marco-legal" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Sustento Jurídico</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy-900">Marco Legal y Normativo</h2>
+                <div class="w-20 h-1.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Nuestras actuaciones de control, vigilancia y fiscalización se fundamentan estrictamente en el ordenamiento jurídico vigente de la República Bolivariana de Venezuela.
+                </p>
+            </div>
+
+            <div class="space-y-6 max-w-5xl mx-auto">
+                <!-- Norma 1: CRBV -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-6 sm:p-8 border border-slate-200 hover:border-gold-500 transition-all duration-300 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-navy-900 group-hover:bg-gold-500 text-gold-400 group-hover:text-navy-950 flex items-center justify-center text-2xl flex-shrink-0 transition-colors">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-xl font-bold text-navy-900 group-hover:text-white transition-colors">
+                                    Constitución de la República Bolivariana de Venezuela (CRBV)
+                                </h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-700 group-hover:text-gold-400 text-xs font-bold">
+                                    Artículos 176 y 287
+                                </span>
+                            </div>
+                            <p class="text-slate-600 group-hover:text-slate-300 text-sm sm:text-base leading-relaxed transition-colors">
+                                Establece que corresponde a la Contraloría Municipal el control, vigilancia y fiscalización de los ingresos, gastos y bienes municipales, así como las operaciones relativas a los mismos, sin menoscabo del alcance de las atribuciones de la Contraloría General de la República.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Norma 2: LOCGRSNCF -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-6 sm:p-8 border border-slate-200 hover:border-gold-500 transition-all duration-300 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-navy-900 group-hover:bg-gold-500 text-gold-400 group-hover:text-navy-950 flex items-center justify-center text-2xl flex-shrink-0 transition-colors">
+                            <i class="fa-solid fa-scale-unbalanced-flip"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-xl font-bold text-navy-900 group-hover:text-white transition-colors">
+                                    Ley Orgánica de la Contraloría General de la República y del Sistema Nacional de Control Fiscal (LOCGRSNCF)
+                                </h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-700 group-hover:text-gold-400 text-xs font-bold">
+                                    Rectoría Técnica
+                                </span>
+                            </div>
+                            <p class="text-slate-600 group-hover:text-slate-300 text-sm sm:text-base leading-relaxed transition-colors">
+                                Regula el funcionamiento del Sistema Nacional de Control Fiscal, define las potestades de auditoría, investigación, determinación de responsabilidades administrativas, formulación de reparos e imposición de multas, y promueve la participación ciudadana en la gestión pública.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Norma 3: LOPPM -->
+                <div class="group bg-slate-50 hover:bg-navy-900 rounded-2xl p-6 sm:p-8 border border-slate-200 hover:border-gold-500 transition-all duration-300 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-navy-900 group-hover:bg-gold-500 text-gold-400 group-hover:text-navy-950 flex items-center justify-center text-2xl flex-shrink-0 transition-colors">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-xl font-bold text-navy-900 group-hover:text-white transition-colors">
+                                    Ley Orgánica del Poder Público Municipal (LOPPM)
+                                </h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-700 group-hover:text-gold-400 text-xs font-bold">
+                                    Ámbito Local
+                                </span>
+                            </div>
+                            <p class="text-slate-600 group-hover:text-slate-300 text-sm sm:text-base leading-relaxed transition-colors">
+                                Desarrolla los principios constitucionales relativos al Poder Público Municipal, su autonomía, organización, funcionamiento, administración de la Hacienda Pública Local, competencias de control fiscal y mecanismos de contraloría social parroquial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. PIE DE PÁGINA (FOOTER) INSTITUCIONAL COMPLETO
+         ===================================================================== -->
+    <footer id="contacto" class="bg-navy-950 text-slate-300 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                <!-- Columna 1: Identidad y Resumen -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-gold-500 text-navy-950 flex items-center justify-center font-bold text-xl">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-base">Contraloría Municipal</h3>
+                            <p class="text-gold-400 text-xs font-semibold">Municipio Baralt • Estado Zulia</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Órgano integrante del Sistema Nacional de Control Fiscal dedicado a salvaguardar el patrimonio público y fortalecer la democracia participativa en el Municipio Baralt.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Dirección y Horario -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider border-b border-navy-800 pb-2">
+                        Sede Operativa y Horario
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                            <span>
+                                <strong>Dirección:</strong> , Municipio Baralt, Estado Zulia.
+                            </span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-clock text-gold-400 mt-1"></i>
+                            <span>
+                                <strong>Horario de Atención:</strong> Lunes a Viernes, de 8:00 AM a 4:00 PM.
+                            </span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-envelope text-gold-400 mt-1"></i>
+                            <span>
+                                <strong>Atención Electrónica:</strong> oac@contraloriabaralt.gob.ve
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Enlaces de Interés Institucional -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider border-b border-navy-800 pb-2">
+                        Enlaces de Interés (SNCF)
+                    </h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="http://www.cgr.gob.ve" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition flex items-center">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gold-500 mr-2"></i>
+                                Contraloría General de la República (CGR)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.contraloriaestadozulia.gob.ve" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition flex items-center">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gold-500 mr-2"></i>
+                                Contraloría del Estado Zulia (CEZ)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#marco-legal" class="hover:text-gold-400 transition flex items-center">
+                                <i class="fa-solid fa-scale-balanced text-xs text-gold-500 mr-2"></i>
+                                Normativa de Control Fiscal Vigente
+                            </a>
+                        </li>
+                        <li>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Barra Inferior de Derechos Reservados -->
+            <div class="mt-12 pt-8 border-t border-navy-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>
+                    &copy; <span id="current-year">2026</span> Contraloría Municipal del Municipio Baralt, Estado Zulia. Todos los derechos reservados.
+                </p>
+                <p class="text-slate-500">
+                    República Bolivariana de Venezuela • Sistema Nacional de Control Fiscal
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: INTERACTIVIDAD DEL MENÚ, PESTAÑAS DE SERVICIOS Y FORMULARIO OAC
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar año automáticamente en el footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // -----------------------------------------------------------------
+            // 1. Control del Menú Móvil Responsivo
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Cerrar menú móvil automáticamente al hacer clic en un enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 2. Lógica del Formulario Interactivo PQRSD (OAC)
+            // -----------------------------------------------------------------
+            const pqrsdForm = document.getElementById('pqrsd-form');
+            const esAnonimoCheckbox = document.getElementById('es-anonimo');
+            const datosPersonalesWrapper = document.getElementById('datos-personales-wrapper');
+            const nombreInput = document.getElementById('nombre-ciudadano');
+            const contactoInput = document.getElementById('contacto-ciudadano');
+            const formErrorMsg = document.getElementById('form-error-msg');
+            const radicadoResultado = document.getElementById('radicado-resultado');
+            const btnCopiarRadicado = document.getElementById('btn-copiar-radicado');
+            const btnNuevoRegistro = document.getElementById('btn-nuevo-registro');
+
+            // Mostrar/ocultar campos personales si selecciona denuncia/trámite anónimo
+            esAnonimoCheckbox.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    datosPersonalesWrapper.classList.add('opacity-40', 'pointer-events-none');
+                    nombreInput.value = '';
+                    contactoInput.value = '';
+                } else {
+                    datosPersonalesWrapper.classList.remove('opacity-40', 'pointer-events-none');
+                }
+            });
+
+            // Procesamiento y generación de número de radicado único
+            pqrsdForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const tipoSolicitud = document.getElementById('tipo-solicitud').value.trim();
+                const parroquia = document.getElementById('parroquia').value.trim();
+                const sector = document.getElementById('sector').value.trim();
+                const descripcion = document.getElementById('descripcion').value.trim();
+                const esAnonimo = esAnonimoCheckbox.checked;
+
+                // Validación de campos obligatorios
+                if (!tipoSolicitud || !parroquia || !sector || !descripcion) {
+                    formErrorMsg.classList.remove('hidden');
+                    return;
+                }
+
+                formErrorMsg.classList.add('hidden');
+
+                // Generación de código institucional: CMB-OAC-AÑO-XXXX
+                const anioActual = new Date().getFullYear();
+                const numeroAleatorio = Math.floor(1000 + Math.random() * 9000);
+                const inicialTipo = tipoSolicitud.charAt(0).toUpperCase();
+                const codigoRadicado = `CMB-OAC-${inicialTipo}-${anioActual}-${numeroAleatorio}`;
+
+                // Formateo de fecha y hora local
+                const ahora = new Date();
+                const fechaFormateada = ahora.toLocaleDateString('es-VE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }) + ' • ' + ahora.toLocaleTimeString('es-VE', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // Determinar nombre del solicitante
+                let solicitanteTexto = 'Registro Anónimo';
+                if (!esAnonimo) {
+                    const nombreVal = nombreInput.value.trim();
+                    solicitanteTexto = nombreVal ? nombreVal : 'Ciudadano Identificado (Sin nombre especificado)';
+                }
+
+                // Poblar comprobante en pantalla
+                document.getElementById('res-codigo').textContent = codigoRadicado;
+                document.getElementById('res-fecha').textContent = fechaFormateada;
+                document.getElementById('res-tipo-parroquia').textContent = `${tipoSolicitud} • Pq. ${parroquia}`;
+                document.getElementById('res-solicitante').textContent = solicitanteTexto;
+
+                // Ocultar formulario y mostrar comprobante
+                pqrsdForm.classList.add('hidden');
+                radicadoResultado.classList.remove('hidden');
+            });
+
+            // Botón para copiar código de radicado al portapapeles (compatible con iframes)
+            btnCopiarRadicado.addEventListener('click', () => {
+                const codigoTexto = document.getElementById('res-codigo').textContent;
+                const tempInput = document.createElement('input');
+                tempInput.value = codigoTexto;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    const textoCopiar = document.getElementById('texto-copiar');
+                    textoCopiar.textContent = '¡Copiado!';
+                    setTimeout(() => {
+                        textoCopiar.textContent = 'Copiar Código';
+                    }, 2500);
+                } catch (err) {
+                    console.error('No se pudo copiar el código:', err);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // Botón para reiniciar formulario y crear un nuevo registro
+            btnNuevoRegistro.addEventListener('click', () => {
+                pqrsdForm.reset();
+                datosPersonalesWrapper.classList.remove('opacity-40', 'pointer-events-none');
+                radicadoResultado.classList.add('hidden');
+                pqrsdForm.classList.remove('hidden');
+            });
+        });
+
+        // -----------------------------------------------------------------
+        // 3. Función Global para Cambio de Pestañas en "Servicios y Trámites"
+        // -----------------------------------------------------------------
+        function switchServiceTab(tabId) {
+            // Ocultar todos los paneles
+            const panels = document.querySelectorAll('.service-tab-panel');
+            panels.forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Restablecer estilos de todos los botones de pestaña
+            const buttons = document.querySelectorAll('.service-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'border-gold-500', 'shadow-md');
+                btn.classList.add('bg-white', 'text-navy-900', 'border-slate-200');
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-gold-400');
+                    icon.classList.add('text-gold-600');
+                }
+            });
+
+            // Activar panel seleccionado
+            const activePanel = document.getElementById(`tab-panel-${tabId}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+
+            // Resaltar botón activo
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-navy-900', 'border-slate-200');
+                activeBtn.classList.add('bg-navy-900', 'text-white', 'border-gold-500', 'shadow-md');
+                const activeIcon = activeBtn.querySelector('i');
+                if (activeIcon) {
+                    activeIcon.classList.remove('text-gold-600');
+                    activeIcon.classList.add('text-gold-400');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
